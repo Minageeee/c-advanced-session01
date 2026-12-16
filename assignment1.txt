@@ -1,0 +1,138 @@
+q1 what is a generic class why use generics
+a generic class is a class where you put a placeholder like <T> instead of a fixed type and you choose the real type later when creating an object
+we use generics because
+- type safety so errors show up while compiling instead of crashing at runtime
+- code reusability so we write the class once and use it with different types
+- better performance since there is no boxing and unboxing for value types
+- cleaner code with less repetition
+
+q2 write a generic class Container<T> with Add and Get methods
+we didnt take it
+
+q3 what are multiple type parameters write Pair<TKey, TValue>
+multiple type parameters let a generic class take more than one type placeholder separated by commas
+
+public class Pair<TKey, TValue>
+{
+    public TKey Key { get; set; }
+    public TValue Value { get; set; }
+
+    public Pair(TKey key, TValue value)
+    {
+        Key = key;
+        Value = value;
+    }
+}
+
+q4 what is a generic method write Swap<T> method
+a generic method has its own type parameter like <T> written right after the method name so it can work with different types every time you call it even inside a normal non generic class
+
+swap method: we didnt take it
+
+q5 write a generic method FindMax<T> that finds maximum value
+public static T Max<T>(T a, T b)
+{
+    return a.CompareTo(b) > 0 ? a : b;
+}
+
+q6 what is a generic interface write IRepository<T>
+a generic interface is an interface that uses a type parameter in its methods and any class that implements it has to specify the actual type
+
+public interface IRepository<T>
+{
+    void Add(T item);
+    T Get(int id);
+    List<T> GetAll();
+}
+
+q7 what is the struct constraint write an example
+the struct constraint forces T to only be a value type like int or bool and blocks reference types like classes and strings
+
+public class Box<T> where T : struct
+{
+    public T Value { get; set; }
+}
+
+q8 what is the class constraint write an example
+the class constraint forces T to only be a reference type like classes strings or arrays and blocks value types like int
+
+public class Repository<T> where T : class
+{
+    public T Item { get; set; }
+}
+
+q9 what is the new() constraint write an example
+the new() constraint makes sure the type has a public parameterless constructor so we are allowed to write new T() inside the generic class
+
+public class Factory<T> where T : new()
+{
+    public T Create()
+    {
+        return new T();
+    }
+}
+
+q10 what is the interface constraint write an example
+the interface constraint forces T to implement a certain interface so we can safely call that interface methods inside the class
+
+public interface IPrintable
+{
+    void Print();
+}
+
+public class Printer<T> where T : IPrintable
+{
+    public void PrintItem(T item)
+    {
+        item.Print();
+    }
+}
+
+q11 what is the base class constraint write an example
+it requires T to either be that base class or inherit from it
+
+public class Service<T> where T : Person { }
+
+q12 how do you apply multiple constraints write an example
+you list them after where T : separated by commas and you have to follow the order base class first then interfaces and new() at the end
+
+public class Repository<T> where T : BaseEntity, IAuditable, new()
+{
+    public T Create()
+    {
+        return new T();
+    }
+}
+
+q13 what does the default keyword do in generics
+we didnt take it
+
+q14 write a SafeList<T> that returns default when the index is invalid
+we didnt take it
+
+q15 what is covariance explain the out keyword
+the out keyword means T is only used as an output or return type and it enables covariance which lets you assign a derived generic type like IProducer<Dog> to a base one like IProducer<Animal>
+
+q16 what is contravariance explain the in keyword
+the in keyword means T is only used as an input parameter in methods and it enables contravariance which lets you assign a base generic type like IProcessor<Animal> to a derived one like IProcessor<Dog>
+
+q17 what is the difference between covariance and contravariance
+we didnt take it
+
+q18 how do static members work in generic types
+we didnt take it
+
+q19 how can you inherit from a generic class
+you can have a generic derived class inherit from a generic base class using the same type parameter T
+
+public class Derived<T> : Base<T>
+{
+    public Derived(T value) : base(value) { }
+    public void ShowDerived()
+    {
+        Console.WriteLine($"Derived Value: {Value}");
+    }
+}
+
+q20 complete exercise create a generic Cache<TKey, TValue> with Add, Get, Remove, Contains, and expiration support
+we didnt take it
